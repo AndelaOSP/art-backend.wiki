@@ -27,8 +27,10 @@ echo "========== Your changes are PEP8 compliant =========="
 
 The code above simply checks which python files you have changed and runs pycodestyle to see if the are PEP 8 compliant.
 
-4. Save and close your text editor.
-5. Test it out by
+4. Then make the file executable `chmod +x .git/hooks/pre-commit`
+
+5. Save and close your text editor.
+6. Test it out by
 - making a PEP 8 violation, doing a `git add` and trying to commit by doing a `git commit`
 You should see the following output if you have PEP 8 violations.
 
