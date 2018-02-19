@@ -9,7 +9,7 @@ To have this pre-commit hook, you need to do the following. (This assumes you ha
 - `cd .git/hooks`
 - `mv pre-commit.sample pre-commit` OR `cp pre-commit.sample pre-commit`
 
-3. Using your text editor, copy and paste the following code 
+3. Using your text editor, remove the contents of the file, copy and paste the following code 
 ```
 touched_python_files=$(git diff --cached --name-only | grep -E '\.py$')
 output=$(pycodestyle --exclude art/api/migrations/ "${touched_python_files[@]}")
