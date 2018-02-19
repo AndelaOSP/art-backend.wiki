@@ -4,10 +4,10 @@ To have this pre-commit hook, you need to do the following. (This assumes you ha
 
 1. `pip install pycodestyle` 
 
-2. Within your project, navigate to your git hooks folder and rename or copy the `pre-commit.sample` to `pre-commit`
+2. Within your project, navigate to your git hooks folder and make a new file called `pre-commit`. It has to be named this way so that git runs this hook runs first before giving you the editor to write a commit message
 
 - `cd .git/hooks`
-- `mv pre-commit.sample pre-commit` OR `cp pre-commit.sample pre-commit`
+- `touch pre-commit`
 
 3. Using your text editor, remove the contents of the file, copy and paste the following code 
 ```
