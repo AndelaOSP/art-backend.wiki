@@ -9,7 +9,7 @@ To have this pre-commit hook, you need to do the following. (This assumes you ha
 - `cd .git/hooks`
 - `touch pre-commit`
 
-3. Using your text editor, remove the contents of the file, copy and paste the following code 
+3. Using your text editor, copy and paste the following code 
 ```
 touched_python_files=$(git diff --cached --name-only | grep -E '\.py$')
 output=$(pycodestyle --exclude art/api/migrations/ --ignore E902 ${touched_python_files[@]})
@@ -27,7 +27,7 @@ echo "========== Your changes are PEP8 compliant =========="
 
 The code above simply checks which python files you have changed and runs pycodestyle to see if the are PEP 8 compliant.
 
-4. Then make the file executable `chmod +x .git/hooks/pre-commit`
+4. Then make the file executable `chmod +x pre-commit`
 
 5. Save and close your text editor.
 6. Test it out by
