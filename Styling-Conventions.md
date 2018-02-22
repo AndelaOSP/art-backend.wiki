@@ -12,13 +12,13 @@ To have this pre-commit hook, you need to do the following. (This assumes you ha
 3. Using your text editor, remove the contents of the file, copy and paste the following code 
 ```
 touched_python_files=$(git diff --cached --name-only | grep -E '\.py$')
-output=$(pycodestyle --exclude art/api/migrations/ ${touched_python_files[@]})
+output=$(pycodestyle --exclude art/api/migrations/ --ignore E902 ${touched_python_files[@]})
 
 echo "========== Checking PEP8 Conformance ==========\n"
 
 if [ -n "$output" ]; then
         echo "========== There are some PEP8 violations! Kindly fix them! Aborting commit... ==========\n"
-        pycodestyle --exclude art/api/migrations/ ${touched_python_files[@]}
+        pycodestyle --exclude art/api/migrations/ --ignore E902 ${touched_python_files[@]}
         exit 1
 fi
 
