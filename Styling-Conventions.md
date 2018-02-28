@@ -18,7 +18,7 @@ echo "========== Checking PEP8 Conformance ==========\n"
 
 if [ -n "$output" ]; then
         echo "========== There are some PEP8 violations! Kindly fix them! Aborting commit... ==========\n"
-        pycodestyle --exclude art/api/migrations/ --ignore E902 ${touched_python_files[@]}
+        pycodestyle --exclude api/migrations/ --ignore E902 ${touched_python_files[@]}
         exit 1
 fi
 
