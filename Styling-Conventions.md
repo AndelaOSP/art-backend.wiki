@@ -11,8 +11,8 @@ To have this pre-commit hook, you need to do the following. (This assumes you ha
 
 3. Using your text editor, copy and paste the following code 
 ```
-touched_python_files=$(git diff --cached --name-only | grep -E '\.py$')
-output=$(pycodestyle --exclude api/migrations/ --ignore E902 ${touched_python_files[@]})
+touched_python_files=$(git diff --cached --name-only ':(exclude)api/migrations/' | grep -E '\.py$')
+output=$(pycodestyle --ignore E902 ${touched_python_files[@]})
 
 echo "========== Checking PEP8 Conformance ==========\n"
 
