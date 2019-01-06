@@ -12,17 +12,36 @@ To have this pre-commit hook, you need to do the following. (This assumes you ha
 3. Using your text editor, copy and paste the following code 
 ```
 touched_python_files=$(git diff --cached --name-only ':(exclude)api/migrations/' | grep -E '\.py$')
-output=$(pycodestyle --ignore E902 ${touched_python_files[@]})
+touched_shell_scripts=$(git diff --cached --name-only | grep -E '\.sh$')
+if [ -n "$touched_python_files" ]; then
+	echo "========== Checking PEP8 Conformance ==========\n"
+	output=$(flake8 ${touched_python_files[@]})
+	if [ -n "$output" ]; then
+		echo "========== There are some PEP8 violations! Kindly fix them! Aborting commit... ==========\n"
+		flake8 ${touched_python_files[@]}
+		exit 1
+	fi
+	echo "========== Your changes are PEP8 compliant =========="
 
-echo "========== Checking PEP8 Conformance ==========\n"
-
-if [ -n "$output" ]; then
-        echo "========== There are some PEP8 violations! Kindly fix them! Aborting commit... ==========\n"
-        pycodestyle --ignore E902 ${touched_python_files[@]}
-        exit 1
+	echo "========== Checking imports ==========\n"
+	output=$(isort -rc --check-only --diff --atomic ${touched_python_files[@]})
+	if [ -n "$output" ]; then
+		echo "========== Some imports are wrongly done! Kindly fix them! Aborting commit... ==========\n"
+		isort --check-only -q ${touched_python_files[@]}
+		exit 1
+	fi
+	echo "========== Imports done properly =========="
 fi
-
-echo "========== Your changes are PEP8 compliant =========="
+if [ -n "$touched_shell_scripts" ]; then
+	echo "========== Shellcheck ==========\n"
+	output=$(shellcheck ${touched_shell_scripts[@]})
+	if [ -n "$output" ]; then
+		echo "========== There are some shell styling violations! Kindly fix them! Aborting commit... ==========\n"
+		for file in $(find . -type f -name "*.sh"); do shellcheck --format=gcc $file; done;
+		exit 1
+	fi
+	echo "========== Your shell scripts are good to go =========="
+fi
 ```
 
 The code above simply checks which python files you have changed and runs pycodestyle to see if the are PEP 8 compliant.
