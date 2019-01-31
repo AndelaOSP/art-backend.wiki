@@ -24,7 +24,7 @@ if [ -n "$touched_python_files" ]; then
 	echo "========== Your changes are PEP8 compliant =========="
 
 	echo "========== Checking styling ==========\n"
-	black_output=$(black -S --exclude="migrations|.venv" ${touched_python_files[@]})
+	black_output=$(black -S --check --diff --exclude="migrations|.venv" ${touched_python_files[@]})
 	if [ -n "$black_output" ]; then
 		echo "========== There are some styling violations! Kindly fix them! Aborting commit... ==========\n"
 		black -S --exclude="migrations|.venv" ${touched_python_files[@]}
